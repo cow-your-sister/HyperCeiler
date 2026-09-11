@@ -49,6 +49,7 @@ import com.sevtinge.hyperceiler.libhook.rules.securitycenter.app.AppDetails;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.app.AppDisable;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.app.AppRestrict;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.app.OpenByDefaultSetting;
+import com.sevtinge.hyperceiler.libhook.rules.securitycenter.app.UninstallWithDefaultPackageManager;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.battery.BatteryHealth;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.battery.BatterySaverEnableHapticFeedback;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.battery.BatterySaverLockFps;
@@ -96,6 +97,7 @@ public class SecurityCenter extends BaseLoad {
         initHook(new AppDetails(), PrefsBridge.getBoolean("security_center_app_details"));
         initHook(AddAppInfoEntry.INSTANCE, PrefsBridge.getBoolean("security_center_aosp_app_info"));
         initHook(AddAppManagerEntry.INSTANCE, PrefsBridge.getBoolean("security_center_aosp_app_manager"));
+        initHook(new UninstallWithDefaultPackageManager(), PrefsBridge.getBoolean("security_center_uninstall_with_default_package_manager"));
 
         // 隐私保护与其他（非 DexKit）
         initHook(new AppLockPinScramble(), PrefsBridge.getBoolean("security_center_applock_pin_scramble"));
